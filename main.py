@@ -1,10 +1,21 @@
-import pandas as pd
+from search import search
+days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 
 
 def main():
-    df = pd.read_csv("Course_Schedule_202610_CS_2026319_14814.csv")
-    df= df.drop(columns=["Comments", "Info", "Credits"])
-    print(df.head())
+    
+    while True:
+        day = input("What day would like an empty room: ").lower()
+        if day in days:
+            break
+
+    time = input("At what time (Format: 3:15): ")
+
+    search(day)
+
+
+
+
 
 
 if __name__ == "__main__":
