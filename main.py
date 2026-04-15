@@ -1,5 +1,6 @@
-from search import search
+from search import search, search24
 from settings import Settings
+from datetime import datetime
 
 days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 
@@ -7,8 +8,9 @@ twelve_hour = True
 
 def main():
     settings = Settings()
+    print("Empty Classroom Finder")
     while True:
-        print("1. Settings")
+        print("\n1. Settings")
         print("2. Search for room")
         print("3. Exit")
         mode  = input("Choose: ")
@@ -19,6 +21,7 @@ def main():
 
                 if time_format == 24 or time_format == 12:
                     settings.change_time_format(time_format)
+                    print("Changed time format to", time_format)
                     break
                 else:
                     print("Please choose 12 or 24")
@@ -32,13 +35,21 @@ def main():
             time=""
             if settings.twelve_hour:
                 time = input("At what time (Format: 3:15 P.M): ")
+                search(time,day)
             elif not settings.twelve_hour:
-                time = input("At what time (Format: 15:15): ")
+                time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
+                print(time, "  in MAIN.py")
+                print(type(time), "in search.py")
+
+                search24(time,day)
             
 
-            search(time,day)
+            
         elif mode == "3":
+            print("Shutting Down")
             break
+        else:
+            print("Invalid Option: ", mode)
 
 
 
