@@ -2,3 +2,5 @@
 /__pycache__
 test.sh
 test.txt
+raw_data/
+.venv
