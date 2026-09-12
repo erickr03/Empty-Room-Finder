@@ -1,32 +1,44 @@
 import pandas as pd
 from datetime import datetime
 
+
+
 def search(time,day):
     df= pd.read_csv("clean.csv")
 
     print("searching")
 
-    result = df.loc[(df['Start Time'] == time) & (df[day] == True), ['Days', 'Location', 'Start Time', 'End Time']]
+    result = df.loc[(df['start_time'] == time) & (df[day] == True), ['days', 'location', 'start_time', 'end_time']]
 
     print(result)
 
-def search24(time,day):
+def classes_at_time_24_format(time,day):
     df= pd.read_csv("clean.csv")
 
-    print("searching")
-    df["Start Time Plain"] = pd.to_datetime(df["Start Time Plain"])
-    df["End Time Plain"] = pd.to_datetime(df["End Time Plain"])
+    # all columns are strings, must change to time object
 
-    time = pd.to_datetime(f"2026-04-14 {time}")
+    # only the time is the data needed
+    df["start_time_plain"] = pd.to_datetime(df["start_time_plain"],format="%H:%M:%S")
+    df["end_time_plain"] = pd.to_datetime(df["end_time_plain"],format="%H:%M:%S")
+    df["start_time_plain"] = df["start_time_plain"].dt.time
+    df["end_time_plain"] = df["end_time_plain"].dt.time
+    
+    time = pd.to_datetime(f"{time}").time()
     
     result = df.loc[
         (
-            (df['Start Time Plain'] > time) | (df['End Time Plain'] < time) ) & 
-            (df[day]), 
-            ['Days', 'Location', 'Start Time', 'End Time']
+            (df['start_time_plain'] == time) ) & (df[day]), 
+            ['course','days', 'location', 'start_time', 'end_time']
     ]
-
-    print(result)
+    return result
 
     
+def available_rooms(time,day):
+    df_rooms = pd.read_csv("rooms.csv")
+    all_rooms = df_rooms['0']
+    classes_occupied = classes_at_time_24_format(time,day)
+    unavailable_rooms = classes_occupied['location']
 
+    available_rooms = all_rooms[~all_rooms.isin(unavailable_rooms)]
+   
+    return available_rooms

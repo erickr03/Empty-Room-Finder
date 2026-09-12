@@ -1,4 +1,4 @@
-from search import search, search24
+from search import search, classes_at_time_24_format, available_rooms
 from settings import Settings
 from datetime import datetime
 
@@ -11,11 +11,15 @@ def main():
     print("Empty Classroom Finder")
     while True:
         print("\n1. Settings")
-        print("2. Search for room")
-        print("3. Exit")
-        mode  = input("Choose: ")
+        print("2. Search available classes")
+        print("3. Search for empty rooms")
+        print("4. Exit")
+        #mode  = input("Choose: ")
+        mode = "3"
 
         if mode == "1":
+
+            # default setting can be changed in settings.py
             while True:
                 time_format = int(input("12 hour clock or 24 hour clock? (12/24) "))
 
@@ -25,11 +29,14 @@ def main():
                     break
                 else:
                     print("Please choose 12 or 24")
+
         elif mode == "2":
             while True:
-                day = input("What day would you like an empty room: ")
+                day = input("What day would you like to see available classes: ").lower()
                 if day.lower() in days:
                     break
+                else:
+                    print("Please chose a valid day")
             
             
             time=""
@@ -38,14 +45,27 @@ def main():
                 search(time,day)
             elif not settings.twelve_hour:
                 time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
-                print(time, "  in MAIN.py")
-                print(type(time), "in search.py")
+                
+                response = classes_at_time_24_format(time,day)
+                print(response)
 
-                search24(time,day)
-            
-
-            
         elif mode == "3":
+            while True:
+                day = input("What day would you like to see empty room: ").lower()
+                if day.lower() in days:
+                    break
+                else:
+                    print("Please chose a valid day")
+
+            time=""
+            if settings.twelve_hour:
+                print("This format search is not yet available")
+            elif not settings.twelve_hour:
+                time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
+                
+                response = available_rooms(time,day)
+                print(response)
+        elif mode == "4":
             print("Shutting Down")
             break
         else:
