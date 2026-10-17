@@ -1,6 +1,7 @@
 /.ipynb_checkpoints
-/__pycache__
+__pycache__
 test.sh
 test.txt
 raw_data/
 .venv
+*.csv

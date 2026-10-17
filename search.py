@@ -27,7 +27,8 @@ def classes_at_time_24_format(time,day):
     
     result = df.loc[
         (
-            (df['start_time_plain'] == time) ) & (df[day]), 
+            # return classes that are ongoing at inputted hour 
+            ((df['start_time_plain'] <= time) & (time <= df['end_time_plain'])) ) & (df[day]), 
             ['course','days', 'location', 'start_time', 'end_time']
     ]
     return result
@@ -40,5 +41,6 @@ def available_rooms(time,day):
     unavailable_rooms = classes_occupied['location']
 
     available_rooms = all_rooms[~all_rooms.isin(unavailable_rooms)]
+    available_rooms = pd.DataFrame(available_rooms)
    
     return available_rooms
