@@ -11,11 +11,10 @@ def main():
     print("Empty Classroom Finder")
     while True:
         print("\n1. Settings")
-        print("2. Search available classes")
+        print("2. Search unavailable classes")
         print("3. Search for empty rooms")
         print("4. Exit")
-        #mode  = input("Choose: ")
-        mode = "3"
+        mode  = input("Choose: ")
 
         if mode == "1":
 
@@ -32,7 +31,7 @@ def main():
 
         elif mode == "2":
             while True:
-                day = input("What day would you like to see available classes: ").lower()
+                day = input("What day would you like to see unavailable classes: ").lower()
                 if day.lower() in days:
                     break
                 else:
