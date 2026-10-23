@@ -15,7 +15,7 @@ def clean_csv(filename):
     df = df.dropna(subset=['Location'])
 
     # There was no TBAs in CS schedulings
-    df.replace('TBA', np.nan, inplace=True)
+    df['Times'] = df['Times'].replace('TBA', np.nan)
     df = df.dropna(subset=['Times'])
 
 
