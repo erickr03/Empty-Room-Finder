@@ -6,8 +6,13 @@ from datetime import datetime
 def to_time(data):
     return datetime.strptime(data,'%I:%M %p').time()
 
-def clean_csv(filename):
-    df = pd.read_csv(filename)
+def clean_csv(data, is_csv=True):
+
+    df = None
+    if is_csv:
+        df = pd.read_csv(data)
+    else:
+        df = data
     df= df.drop(columns=["Comments", "Info", "Title", "Credits", "Term", "Section", "Max", "Now", "Instructor", "Status","Delivery Mode"])
 
     # Theres lots of empty locations with just spaces
