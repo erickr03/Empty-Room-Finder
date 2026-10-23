@@ -14,6 +14,10 @@ def clean_csv(filename):
     df.replace('^\s*$',np.nan,inplace=True,regex=True) 
     df = df.dropna(subset=['Location'])
 
+    # There was no TBAs in CS schedulings
+    df.replace('TBA', np.nan, inplace=True)
+    df = df.dropna(subset=['Times'])
+
 
     # Need to access both start and end time
     df[["Start Time", "End Time"]] = df["Times"].str.split('-', expand=True)
@@ -36,3 +40,5 @@ def clean_csv(filename):
 
     # make search case insensitive
     df.columns = df.columns.str.lower().str.replace(' ', '_')
+
+    return df
