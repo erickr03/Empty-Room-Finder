@@ -13,7 +13,7 @@ def search(time,day):
     print(result)
 
 def classes_at_time_24_format(time,day):
-    df= pd.read_csv("clean.csv")
+    df= pd.read_csv("fall_26_clean.csv")
 
     # all columns are strings, must change to time object
 
@@ -35,11 +35,14 @@ def classes_at_time_24_format(time,day):
 
     
 def available_rooms(time,day):
-    df_rooms = pd.read_csv("rooms.csv")
+    df_rooms = pd.read_csv("full_rooms.csv")
     all_rooms = df_rooms['0']
+
+    # Rooms that are in use at inputted time
     classes_occupied = classes_at_time_24_format(time,day)
     unavailable_rooms = classes_occupied['location']
 
+    # rooms not in use
     available_rooms = all_rooms[~all_rooms.isin(unavailable_rooms)]
     available_rooms = pd.DataFrame(available_rooms)
    
