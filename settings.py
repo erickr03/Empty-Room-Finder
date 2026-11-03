@@ -30,16 +30,20 @@ class Settings:
 
     def load_settings_json(self):
         json_data = None
-        try:
-            with open("settings.json") as json_file:
-                json_data = json.load(json_file)
-            self.twelve_hour = json_data["12-hour"]
-            self.sem_clean_classes = json_data["csv_file_names"]["full_sem_clean_csv"]
-            self.sem_rooms = json_data["csv_file_names"]["full_rooms_csv"]
-        except FileNotFoundError:
-            print("The settings file does not exist!")
-        except Exception as e:
-            print(f"Error occured: {e}")
+        while True:
+            try:
+                with open("settings.json") as json_file:
+                    json_data = json.load(json_file)
+                self.twelve_hour = json_data["12-hour"]
+                self.sem_clean_classes = json_data["csv_file_names"]["full_sem_clean_csv"]
+                self.sem_rooms = json_data["csv_file_names"]["full_rooms_csv"]
+            except FileNotFoundError:
+                print("The settings file does not exist, creating a new settings file")
+                self.create_settings_json()
+            except Exception as e:
+                print(f"Error occured: {e}")
+            else:
+                break
 
 def test_settings():
     my_settings = Settings()
