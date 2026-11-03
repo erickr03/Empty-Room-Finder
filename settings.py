@@ -3,6 +3,8 @@ import json
 class Settings:
     def __init__(self, twelve_hour=False):
         self.twelve_hour = twelve_hour
+        self.sem_clean_classes = None
+        self.sem_rooms = None
 
     def change_time_format(self, format):
         if format == 12:
@@ -26,7 +28,27 @@ class Settings:
             with open("settings.json","w", encoding="utf-8") as file:
                 json.dump(data,file,indent=4)
 
+    def load_settings_json(self):
+        json_data = None
+        try:
+            with open("settings.json") as json_file:
+                json_data = json.load(json_file)
+            self.twelve_hour = json_data["12-hour"]
+            self.sem_clean_classes = json_data["csv_file_names"]["full_sem_clean_csv"]
+            self.sem_rooms = json_data["csv_file_names"]["full_rooms_csv"]
+        except FileNotFoundError:
+            print("The settings file does not exist!")
+        except Exception as e:
+            print(f"Error occured: {e}")
 
-my_settings = Settings()
+def test_settings():
+    my_settings = Settings()
 
-my_settings.create_settings_json()
+    #my_settings.create_settings_json()
+
+    my_settings.load_settings_json()
+
+    print(my_settings.sem_clean_classes)
+    print(my_settings.sem_rooms)
+
+test_settings()
