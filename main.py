@@ -17,10 +17,13 @@ def main():
         print("3. Search for empty rooms")
         print("4. Exit")
         mode  = input("Choose: ")
-
+        print()
+        
         if mode == "1":
+            current_format = 12 if settings.is_time_format_12() else 24
 
-            # default setting can be changed in settings.py
+            print(f"Current time format is: {current_format}")
+            # default setting is set to 24 hour format
             while True:
                 time_format = int(input("12 hour clock or 24 hour clock? (12/24) "))
 
