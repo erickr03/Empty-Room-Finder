@@ -8,6 +8,8 @@ twelve_hour = True
 
 def main():
     settings = Settings()
+    settings.load_settings_json()
+
     print("Empty Classroom Finder")
     while True:
         print("\n1. Settings")
@@ -39,10 +41,10 @@ def main():
             
             
             time=""
-            if settings.twelve_hour:
+            if settings.is_time_format_12():
                 time = input("At what time (Format: 3:15 P.M): ")
                 search(time,day)
-            elif not settings.twelve_hour:
+            elif not settings.is_time_format_12():
                 time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
                 
                 response = classes_at_time_24_format(time,day)
@@ -57,9 +59,9 @@ def main():
                     print("Please chose a valid day")
 
             time=""
-            if settings.twelve_hour:
+            if settings.is_time_format_12():
                 print("This format search is not yet available")
-            elif not settings.twelve_hour:
+            elif not settings.is_time_format_12():
                 time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
                 
                 response = available_rooms(time,day)
