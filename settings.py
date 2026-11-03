@@ -11,8 +11,9 @@ class Settings:
             self.twelve_hour = True
         elif format == 24:
             self.twelve_hour = False
+        self.update_settings_file()
 
-    def create_settings_json(self):
+    def create_settings_json(self,data):
 
         file_path = Path("settings.json")
 
@@ -25,14 +26,14 @@ class Settings:
                     "full_rooms_csv": "full_rooms.csv"
                 }
                 }
-            with open("settings.json","w", encoding="utf-8") as file:
-                json.dump(data,file,indent=4)
+        with open(file_path,"w", encoding="utf-8") as file:
+            json.dump(data,file,indent=4)
 
     def load_settings_json(self):
         json_data = None
         while True:
             try:
-                with open("settings.json") as json_file:
+                with open("settings.json", 'r') as json_file:
                     json_data = json.load(json_file)
                 self.twelve_hour = json_data["12-hour"]
                 self.sem_clean_classes = json_data["csv_file_names"]["full_sem_clean_csv"]
@@ -44,11 +45,25 @@ class Settings:
                 print(f"Error occured: {e}")
             else:
                 break
+        return json_data
+
+    def is_time_format_12(self):
+        if self.twelve_hour == None:
+            self.twelve_hour == False
+        return self.twelve_hour
+    
+    def update_settings_file(self):
+        with open("settings.json", 'r') as json_file:
+            data = json.load(json_file)
+        data["12-hour"] = self.twelve_hour
+        data["csv_file_names"]["full_sem_clean_csv"] = self.sem_clean_classes
+        data["csv_file_names"]["full_rooms_csv"] = self.sem_rooms
+
+        self.create_settings_json(data)
+
 
 def test_settings():
     my_settings = Settings()
-
-    #my_settings.create_settings_json()
 
     my_settings.load_settings_json()
 
