@@ -1,7 +1,9 @@
 import pandas as pd
 from datetime import datetime
+from settings import Settings
 
-
+settings = Settings()
+settings.load_settings_json()
 
 def search(time,day):
     df= pd.read_csv("clean.csv")
@@ -13,7 +15,8 @@ def search(time,day):
     print(result)
 
 def classes_at_time_24_format(time,day):
-    df= pd.read_csv("fall_26_clean.csv")
+    file_name = settings.get_clean_filename()
+    df= pd.read_csv(file_name)
 
     # all columns are strings, must change to time object
 

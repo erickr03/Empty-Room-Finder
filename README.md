@@ -9,6 +9,6 @@ Users can input a day and time(currently only in 24 hour format) and the program
 ### Status
 Further improvements are needed including:
  -  Add support for 12 hour format
- - Implement settings
+ -  Update semester automatically
  - Automatically generate cleaned csv files if not downloaded
  - Scrape/download csv files automatically from NJIT course schedule site if files are missing
