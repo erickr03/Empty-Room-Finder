@@ -1,8 +1,8 @@
 /.ipynb_checkpoints
 __pycache__
-test.sh
-test.txt
-raw_data/
+
 .venv
-*.csv
+
+# generated files
+/*.csv
 settings.json
