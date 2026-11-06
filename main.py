@@ -2,16 +2,17 @@ from search import available_rooms
 from settings import Settings
 from datetime import datetime
 from print_rooms import display_rooms
+from generate_csvs import ensure_clean_csvs
 
 days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 
-twelve_hour = True
 
 def main():
     settings = Settings()
-    settings.load_settings_json()
-
     print("Empty Classroom Finder")
+    settings.load_settings_json()
+    ensure_clean_csvs()
+    
     while True:
         print("\n1. Settings")
         print("2. Search for empty rooms")
