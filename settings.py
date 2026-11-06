@@ -21,7 +21,7 @@ class Settings:
         file_path = Path("settings.json")
 
         if not file_path.is_file():
-            semester = self.find_current_semester()
+            semester = find_current_semester()
             clean_filename = semester.replace(" ", "_")+ "_Clean.csv"
             data={
                 "12-hour" : False,
@@ -70,7 +70,13 @@ class Settings:
         data["semester"] = self.current_semester
 
         self.write_settings_json(data)
-    def find_current_semester(self):
+    
+    def get_clean_filename(self):
+        return self.sem_clean_classes
+    def get_rooms_filename(self):
+        return self.sem_rooms
+
+def find_current_semester():
         
         date = datetime.datetime.now()
         month = date.month
@@ -83,10 +89,6 @@ class Settings:
         else:
             pass
         return (f"{year} {term}")
-    def get_clean_filename(self):
-        return self.sem_clean_classes
-
-
 
 def test_settings():
     my_settings = Settings()

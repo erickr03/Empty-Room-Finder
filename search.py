@@ -1,22 +1,11 @@
 import pandas as pd
-from datetime import datetime
 from settings import Settings
 
 settings = Settings()
-settings.load_settings_json()
-
-def search(time,day):
-    df= pd.read_csv("clean.csv")
-
-    print("searching")
-
-    result = df.loc[(df['start_time'] == time) & (df[day] == True), ['days', 'location', 'start_time', 'end_time']]
-
-    print(result)
 
 def classes_at_time_24_format(time,day):
-    file_name = settings.get_clean_filename()
-    df= pd.read_csv(file_name)
+    semester_clean_file = settings.get_clean_filename()
+    df= pd.read_csv(semester_clean_file)
 
     # all columns are strings, must change to time object
 
@@ -38,7 +27,9 @@ def classes_at_time_24_format(time,day):
 
     
 def available_rooms(time,day):
-    df_rooms = pd.read_csv("full_rooms.csv")
+    settings.load_settings_json()
+    rooms_file_csv = settings.get_rooms_filename()
+    df_rooms = pd.read_csv(rooms_file_csv)
     all_rooms = df_rooms['0']
 
     # Rooms that are in use at inputted time
@@ -46,7 +37,7 @@ def available_rooms(time,day):
     unavailable_rooms = classes_occupied['location']
 
     # rooms not in use
-    available_rooms = all_rooms[~all_rooms.isin(unavailable_rooms)]
-    available_rooms = pd.DataFrame(available_rooms)
+    available_rooms = all_rooms[~all_rooms.isin(unavailable_rooms)].to_list()
+    #available_rooms = pd.DataFrame(available_rooms)
    
     return available_rooms
