@@ -85,6 +85,8 @@ class Settings:
         return (f"{year} {term}")
     def get_clean_filename(self):
         return self.sem_clean_classes
+    def get_rooms_filename(self):
+        return self.sem_rooms
 
 
 
