@@ -1,9 +1,7 @@
 import pandas as pd
-from datetime import datetime
 from settings import Settings
 
 settings = Settings()
-settings.load_settings_json()
 
 def classes_at_time_24_format(time,day):
     semester_clean_file = settings.get_clean_filename()
@@ -29,6 +27,7 @@ def classes_at_time_24_format(time,day):
 
     
 def available_rooms(time,day):
+    settings.load_settings_json()
     rooms_file_csv = settings.get_rooms_filename()
     df_rooms = pd.read_csv(rooms_file_csv)
     all_rooms = df_rooms['0']
