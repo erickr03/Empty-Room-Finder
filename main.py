@@ -17,12 +17,12 @@ def main():
         print("\n1. Settings")
         print("2. Search for empty rooms")
         print("3. Exit")
-        mode  = input("Choose: ")
+        mode  = input("Choose (1-3): ")
         print()
         
         if mode == "1":
             current_format = 12 if settings.is_time_format_12() else 24
-
+            print(f"Current Semester is: {settings.current_semester}")
             print(f"Current time format is: {current_format}")
             # default setting is set to 24 hour format
             while True:
@@ -45,6 +45,8 @@ def main():
             time=""
             if settings.is_time_format_12():
                 print("This 12-hour search is not yet available")
+                settings.change_time_format(24)
+                print("Changed time format to", 24)
             elif not settings.is_time_format_12():
                 time = datetime.strptime(input("At what time (Format: 15:15): "),'%H:%M').time()
                 
