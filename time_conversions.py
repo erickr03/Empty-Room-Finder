@@ -1,9 +1,12 @@
 from enum import Enum
+from datetime import datetime
 
-def main():
+def test_conversion():
     time  = input("Enter the time in 12 hour format (8:00 AM): ")
+    convert_to_24Hour(time)
+    
 
-    print(time)
+def convert_to_24Hour(time_string):
 
     hour = ""
     minute = ""
@@ -15,7 +18,7 @@ def main():
 
     current_state = State.HOUR
 
-    for letter in time:
+    for letter in time_string:
 
         if letter == ":":
             current_state = State.MINUTE
@@ -31,10 +34,20 @@ def main():
         elif current_state == State.PERIOD:
             period += letter
 
-    validate(hour, minute, period)
+    if not valid_time(hour, minute, period):
+        return -1
+
+    twelve = f"{hour}:{minute} {period}"
+    
+    time_obj = datetime.strptime(twelve, "%I:%M %p")
+    time_24h = time_obj.strftime("%H:%M")
+
+    return time_24h
+
+
 
 # validate the time
-def validate(hour, minute, period):
+def valid_time(hour, minute, period):
     try:
         hour = int(hour)
     except:
@@ -63,7 +76,3 @@ def validate(hour, minute, period):
     
     return True
 
-
-
-if __name__  == "__main__":
-    main()
