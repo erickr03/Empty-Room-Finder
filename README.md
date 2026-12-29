@@ -27,8 +27,7 @@ The Empty Room Finder helps NJIT students find unoccupied classrooms at NJIT to 
    ```
 3. Enter a day of the week and a time in **24-hour format** (e.g., `14:30`).
 
-### Further improvements are needed including:
- -  Add support for 12 hour format
+### Further improvements are needed, including:
  -  Update semester automatically
- - Automatically generate cleaned csv files if not downloaded
- - Scrape/download csv files automatically from NJIT course schedule site if files are missing
+ - Add building filtering
+ - Scrape/download CSV files automatically from NJIT course schedule site if files are missing
